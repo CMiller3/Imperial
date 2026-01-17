@@ -19,8 +19,12 @@ extension String {
     func pathSegments(excluding: String) -> [PathComponent] {
         if let components = URL(string: self)?.pathComponents {
             var pathSegments: [PathComponent] = []
+            
+            let splitPaths = excluding
+                .split(separator: "/", omittingEmptySubsequences: false)
+                .map(String.init)
 
-            for component in components where component != "/" && component != excluding {
+            for component in components where component != "/" && !splitPaths.contains(component) {
                 pathSegments.append(PathComponent(stringLiteral: component))
             }
 
